@@ -1,0 +1,8 @@
+# Ingestion stack (S3 Vectors + API) — copy to terraform.tfvars and edit.
+
+# AWS region for this stack
+aws_region = "us-east-1"
+
+# SageMaker embedding endpoint
+# Must match the SageMaker endpoint name from Terraform/2_sagemaker (default: rag-embedding-endpoint)
+sagemaker_endpoint_name = "rag-embedding-endpoint"

@@ -1,0 +1,4 @@
+# SageMaker embedding stack — copy to terraform.tfvars and edit.
+
+# AWS region for SageMaker (often same as DEFAULT_AWS_REGION in .env)
+aws_region = "us-east-1"
