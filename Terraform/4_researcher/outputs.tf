@@ -15,23 +15,18 @@ output "app_runner_service_id" {
 
 output "scheduler_status" {
   description = "Status of the automated scheduler"
-  value       = var.scheduler_enabled ? "Enabled - Running every 2 hours" : "Disabled"
+  value       = var.scheduler_enabled ? "Enabled - rate(2 hours)" : "Disabled"
 }
 
 output "setup_instructions" {
-  description = "Instructions for completing setup"
+  description = "Post-deploy notes"
   value = <<-EOT
-    
-    ✅ Researcher service deployed successfully!
-    
-    Service URL: https://${aws_apprunner_service.researcher.service_url}
-    
-    Test the researcher:
-    curl https://${aws_apprunner_service.researcher.service_url}/research
-    
-    ${var.scheduler_enabled ? "⏰ Automated research is running every 2 hours" : "💡 To enable automated research, set scheduler_enabled = true"}
-    
-    Note: You'll need to deploy your actual researcher code to App Runner.
-    Follow the guide for instructions on building and deploying the Docker image.
+    Researcher service URL: https://${aws_apprunner_service.researcher.service_url}
+
+    Smoke test:
+    curl -X POST "https://${aws_apprunner_service.researcher.service_url}/research" -H "Content-Type: application/json" -d '{}'
+
+    Build and push the Docker image from the researcher/ directory (see repo README and deploy.py).
+    ${var.scheduler_enabled ? "Scheduled runs: EventBridge invokes the researcher on the configured rate." : "To enable scheduling, set scheduler_enabled = true and apply again (after building scheduler/lambda_function.zip)."}
   EOT
 }

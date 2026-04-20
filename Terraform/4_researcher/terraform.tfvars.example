@@ -1,17 +1,15 @@
-# Part 4: Researcher Agent Configuration
-# Copy this file to terraform.tfvars and update with your values
+# Researcher stack (App Runner + optional scheduler) — copy to terraform.tfvars and edit.
 
-# Your AWS region for App Runner (can be any region with App Runner support)
 aws_region = "us-east-1"
 
-# Your OpenAI API key (get from https://platform.openai.com/api-keys)
+# OpenAI API key (https://platform.openai.com/api-keys)
 openai_api_key = "sk-..."
 
-# API endpoint from Part 3 (get from Terraform output or API Gateway console)
-alex_api_endpoint = "https://xxxxxxxxxx.execute-api.us-east-1.amazonaws.com/prod/ingest"
+# From Terraform/3_ingestion outputs (api_endpoint) or API Gateway console
+ingest_api_endpoint = "https://xxxxxxxxxx.execute-api.us-east-1.amazonaws.com/prod/ingest"
 
-# API key from Part 3 (get from API Gateway console)
-alex_api_key = "your-api-key-here"
+# API key for the ingest API
+ingest_api_key = "your-api-key-here"
 
-# Enable automated research scheduler (optional, default is false)
+# Optional: EventBridge schedule to call the researcher periodically
 scheduler_enabled = false

@@ -9,13 +9,13 @@ variable "openai_api_key" {
   sensitive   = true
 }
 
-variable "alex_api_endpoint" {
-  description = "Alex API endpoint from Part 3"
+variable "ingest_api_endpoint" {
+  description = "Ingest API URL from Terraform/3_ingestion (API Gateway /ingest)"
   type        = string
 }
 
-variable "alex_api_key" {
-  description = "Alex API key from Part 3"
+variable "ingest_api_key" {
+  description = "API key for the ingest API"
   type        = string
   sensitive   = true
 }

@@ -142,7 +142,7 @@ resource "aws_lambda_function" "ingest" {
   function_name = "rag-ingest"
   role          = aws_iam_role.lambda_role.arn
   
-  # Note: The deployment package will be created by the guide instructions
+  # Build ingest/lambda_function.zip first (see ingest/package.py)
   filename         = "${path.module}/../../ingest/lambda_function.zip"
   source_code_hash = fileexists("${path.module}/../../ingest/lambda_function.zip") ? filebase64sha256("${path.module}/../../ingest/lambda_function.zip") : null
   
@@ -254,24 +254,24 @@ resource "aws_api_gateway_stage" "api" {
   stage_name    = "prod"
   
   tags = {
-    Project = "alex"
-    Part    = "3"
+    Project = "rag-pipeline"
+    Part    = "ingestion"
   }
 }
 
 # API Key
 resource "aws_api_gateway_api_key" "api_key" {
-  name = "alex-api-key"
+  name = "rag-ingest-api-key"
   
   tags = {
-    Project = "alex"
-    Part    = "3"
+    Project = "rag-pipeline"
+    Part    = "ingestion"
   }
 }
 
 # Usage Plan
 resource "aws_api_gateway_usage_plan" "plan" {
-  name = "alex-usage-plan"
+  name = "rag-ingest-usage-plan"
   
   api_stages {
     api_id = aws_api_gateway_rest_api.api.id

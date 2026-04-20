@@ -32,7 +32,7 @@ Copy `.env.example` to `.env` at the repo root. Do not commit `.env` or real sec
 | Variable | Used by |
 |----------|---------|
 | `OPENAI_API_KEY` | Researcher (Agents SDK tracing) |
-| `INGEST_API_ENDPOINT`, `INGEST_API_KEY` | Researcher → ingest HTTP API |
+| `INGEST_API_ENDPOINT`, `INGEST_API_KEY` | Researcher → ingest HTTP API (set these in `.env` and in `Terraform/4_researcher` tfvars) |
 | `VECTOR_BUCKET`, `SAGEMAKER_ENDPOINT` | Local/tests against ingest stack |
 
 ## Deploy order
@@ -64,3 +64,7 @@ uv run uvicorn server:app --host 0.0.0.0 --port 8000
 
 - Keep `terraform.tfvars`, `.env`, and `*.tfstate` out of version control.
 - Rotate API keys if they were ever exposed.
+
+## AWS resource rename
+
+Terraform and App Runner now use the `rag-*` name prefix. If you already deployed an older stack with different names, a fresh apply in a new account or deliberate `terraform state`/resource migration is safer than blindly applying over production.
